@@ -9,7 +9,7 @@ import Navbar from '@/components/Navbar';
 import { useSwipe } from '@/hooks/useSwipe';
 import {
   ArrowLeft, ArrowRight, Maximize2, Check,
-  Home, MapPin, Calendar, Layers, X, ExternalLink
+  Home, MapPin, Calendar, Layers, X, ExternalLink, FileText
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -141,13 +141,24 @@ export default function ProjeDetayClient({ project }: Props) {
               </p>
             )}
 
-            {/* Video linki */}
-            {project.videoUrl && (
-              <a href={project.videoUrl} target="_blank" rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 text-xs font-mono text-[var(--accent-gold)] hover:underline">
-                <ExternalLink size={13} />
-                {t('Proje videosunu izle', 'Watch project video')}
-              </a>
+            {/* Video ve PDF linkleri */}
+            {(project.videoUrl || project.pdfUrl) && (
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                {project.videoUrl && (
+                  <a href={project.videoUrl} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent-gold)] hover:underline">
+                    <ExternalLink size={13} />
+                    {t('Proje videosunu izle', 'Watch project video')}
+                  </a>
+                )}
+                {project.pdfUrl && (
+                  <a href={project.pdfUrl} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--accent-gold)]/50 bg-[var(--accent-gold)]/10 text-xs font-mono text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-white transition-colors">
+                    <FileText size={14} />
+                    {t('Konsept Sunumunu İncele (PDF)', 'View Concept Presentation (PDF)')}
+                  </a>
+                )}
+              </div>
             )}
           </div>
 

@@ -27,6 +27,7 @@ export interface Project {
     en: string;
   };
   videoUrl?: string;
+  pdfUrl?: string;
   coverImage: string;
   images: string[];
   featured?: boolean;
@@ -196,6 +197,7 @@ export const projectsData: Project[] = [
       tr: '40.000 m² kapalı alana sahip, doğal taş ve ahşap dokuların termal su mimarisiyle buluştuğu kapsamlı termal otel ve spa kompleksi.',
       en: 'A 40,000 m² indoor-area thermal hotel and spa complex where natural stone and warm timber textures meet contemporary thermal architecture.'
     },
+    pdfUrl: '/projects/sivas-green-park-termal-otel/konsept-sunumu.pdf',
     coverImage: '/projects/sivas-green-park-termal-otel/img_3.avif',
     images: [
       '/projects/sivas-green-park-termal-otel/img_1.avif',
