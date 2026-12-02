@@ -171,6 +171,63 @@ export const projectsData: Project[] = [
     ]
   },
   {
+    id: '15',
+    slug: 'sivas-green-park-termal-otel',
+    title: {
+      tr: 'Sivas Green Park Termal Otel',
+      en: 'Sivas Green Park Thermal Hotel'
+    },
+    category: 'other',
+    location: {
+      tr: 'Sivas, Türkiye',
+      en: 'Sivas, Turkey'
+    },
+    year: 2026,
+    area: '40.000 m²',
+    type: {
+      tr: 'Termal Otel & Spa Kompleksi',
+      en: 'Thermal Hotel & Spa Complex'
+    },
+    services: {
+      tr: ['İç Mimari Tasarım', 'Mimari Görselleştirme'],
+      en: ['Interior Architecture', 'Architectural Visualization']
+    },
+    description: {
+      tr: '40.000 m² kapalı alana sahip, doğal taş ve ahşap dokuların termal su mimarisiyle buluştuğu kapsamlı termal otel ve spa kompleksi.',
+      en: 'A 40,000 m² indoor-area thermal hotel and spa complex where natural stone and warm timber textures meet contemporary thermal architecture.'
+    },
+    coverImage: '/projects/sivas-green-park-termal-otel/img_3.avif',
+    images: [
+      '/projects/sivas-green-park-termal-otel/img_1.avif',
+      '/projects/sivas-green-park-termal-otel/img_2.avif',
+      '/projects/sivas-green-park-termal-otel/img_3.avif',
+      '/projects/sivas-green-park-termal-otel/img_4.avif',
+      '/projects/sivas-green-park-termal-otel/img_5.avif',
+      '/projects/sivas-green-park-termal-otel/img_6.avif',
+      '/projects/sivas-green-park-termal-otel/img_7.avif',
+      '/projects/sivas-green-park-termal-otel/img_8.avif',
+      '/projects/sivas-green-park-termal-otel/img_9.avif',
+      '/projects/sivas-green-park-termal-otel/img_10.avif',
+      '/projects/sivas-green-park-termal-otel/img_11.avif',
+      '/projects/sivas-green-park-termal-otel/img_12.avif',
+      '/projects/sivas-green-park-termal-otel/img_13.avif',
+      '/projects/sivas-green-park-termal-otel/img_14.avif',
+      '/projects/sivas-green-park-termal-otel/img_15.avif',
+      '/projects/sivas-green-park-termal-otel/img_16.avif',
+      '/projects/sivas-green-park-termal-otel/img_17.avif',
+      '/projects/sivas-green-park-termal-otel/img_18.avif',
+      '/projects/sivas-green-park-termal-otel/img_19.avif',
+      '/projects/sivas-green-park-termal-otel/img_20.avif',
+      '/projects/sivas-green-park-termal-otel/img_21.avif',
+      '/projects/sivas-green-park-termal-otel/img_22.avif',
+      '/projects/sivas-green-park-termal-otel/img_23.avif',
+      '/projects/sivas-green-park-termal-otel/img_24.avif',
+      '/projects/sivas-green-park-termal-otel/img_25.avif',
+      '/projects/sivas-green-park-termal-otel/img_26.avif',
+      '/projects/sivas-green-park-termal-otel/img_27.avif'
+    ]
+  },
+  {
     id: '3',
     slug: 'gaia-vadi-1',
     title: {
@@ -199,7 +256,7 @@ export const projectsData: Project[] = [
       en: 'An exclusive country villa set within a 3,100 m² agricultural estate, blending contemporary luxury with authentic Mediterranean nature.'
     },
     videoUrl: 'https://www.youtube.com/watch?v=OrYLcPwTOfw',
-    coverImage: '/projects/gaia-vadi-1/img_20.avif',
+    coverImage: '/projects/gaia-vadi-1/img_6.avif',
     images: [
       '/projects/gaia-vadi-1/img_1.avif',
       '/projects/gaia-vadi-1/img_2.avif',
@@ -270,7 +327,7 @@ export const projectsData: Project[] = [
       tr: 'Topografyaya saygılı kademeli yerleşim, doğal taş ve lamel ahşap detaylarla bezeli Urla Gaia serisinin 4 numaralı villası.',
       en: 'Tiered architecture respecting local topography, featuring natural stone and timber louvers in Urla Gaia Series.'
     },
-    coverImage: '/projects/gaia-vadi-4/img_1.avif',
+    coverImage: '/projects/gaia-vadi-4/img_22.avif',
     images: [
       '/projects/gaia-vadi-4/img_1.avif',
       '/projects/gaia-vadi-4/img_2.avif',
@@ -654,8 +711,7 @@ export const projectsData: Project[] = [
     images: [
       '/projects/acarkent-c-tipi/img_1.avif',
       '/projects/acarkent-c-tipi/img_2.avif'
-    ],
-    featured: true
+    ]
   },
   {
     id: '13',
@@ -718,7 +774,7 @@ export const projectsData: Project[] = [
       tr: 'Beykoz tepelerinde doğanın sükunetini Boğaz esintisiyle buluşturan 700 m² lik zarif yaşam kurgusu.',
       en: 'Set high in the hills of Beykoz, a 700 m² serene retreat designed around nature and the Bosphorus breeze.'
     },
-    coverImage: '/projects/beykoz-karlitepe/img_1.avif',
+    coverImage: '/projects/beykoz-karlitepe/img_2.avif',
     images: [
       '/projects/beykoz-karlitepe/img_1.avif',
       '/projects/beykoz-karlitepe/img_2.avif',

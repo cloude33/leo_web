@@ -18,11 +18,11 @@ export default function Projects({ filterCategory, setFilterCategory }: Projects
   const { lang, t } = useApp();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  // Top 3 Featured Projects from the actual portfolio (Urla Gaia, Acarkent C Tipi, Acarkent Penthouse)
+  // Top 3 Featured Projects from the actual portfolio (Urla Gaia 1, Acarkent Penthouse, Urla Gaia 4)
   const featuredProjects = [
     projectsData.find((p) => p.id === '3')!,
-    projectsData.find((p) => p.id === '12')!,
     projectsData.find((p) => p.id === '1')!,
+    projectsData.find((p) => p.id === '4')!,
   ].filter(Boolean);
 
   // Filtered list for full archive
