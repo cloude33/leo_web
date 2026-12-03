@@ -10,9 +10,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true }, { status: 200 });
     }
 
-    // Zaman koruması: formun 3 saniyeden kısa sürede gönderilmesi bot belirtisi
-    const elapsed = Date.now() - Number(_ts || 0);
-    if (elapsed < 3000) {
+    // Zaman koruması: formun 3 saniyeden kısa sürede gönderilmesi veya zaman damgası olmaması bot belirtisi
+    const timestamp = Number(_ts || 0);
+    const elapsed = Date.now() - timestamp;
+    if (!timestamp || timestamp <= 0 || elapsed < 3000) {
       return NextResponse.json({ success: true }, { status: 200 });
     }
 

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useApp } from '@/context/AppContext';
+import ObfuscatedEmail from './ObfuscatedEmail';
 import { MapPin, Phone, Mail, Clock, Send, MessageSquare, CheckCircle, ExternalLink, RefreshCw } from 'lucide-react';
 
 const InstagramIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
@@ -38,9 +39,9 @@ export default function Contact() {
     formStartTime.current = Date.now();
   }, []);
 
-  const getMailtoUrl = () => {
-    const subject = encodeURIComponent(`[LEO Mimarlık Web] Proje Danışmanlık Talebi - ${formData.name}`);
-    const body = encodeURIComponent(
+  const getMailtoParams = () => ({
+    subject: `[LEO Mimarlık Web] Proje Danışmanlık Talebi - ${formData.name}`,
+    body:
       `Sayın Ersin Aslan,\n\n` +
       `Web siteniz üzerinden yeni bir proje danışmanlık talebi doldurulmuştur:\n\n` +
       `• Ad Soyad: ${formData.name}\n` +
@@ -49,10 +50,8 @@ export default function Contact() {
       `• Proje Lokasyonu: ${formData.location}\n` +
       `• Proje Tipi: ${formData.projectType}\n` +
       `• Proje Notları & Beklentiler:\n${formData.message || 'Not girilmedi'}\n\n` +
-      `İyi çalışmalar dilerim.`
-    );
-    return `mailto:ersina@leoyapi.com?subject=${subject}&body=${body}`;
-  };
+      `İyi çalışmalar dilerim.`,
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -158,31 +157,33 @@ export default function Contact() {
 
               {/* Direct Partner Contacts */}
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
-                <a
-                  href="mailto:ersina@leoyapi.com"
-                  className="p-4 rounded-xl border border-[var(--border-color)] hover:border-[var(--accent-gold)] flex items-center gap-3 transition-colors bg-[var(--card-bg)]/30 group"
-                >
-                  <div className="w-8 h-8 rounded-full bg-[var(--accent-gold)]/10 text-[var(--accent-gold)] flex items-center justify-center">
+                <div className="p-4 rounded-xl border border-[var(--border-color)] hover:border-[var(--accent-gold)] flex items-center gap-3 transition-colors bg-[var(--card-bg)]/30 group">
+                  <div className="w-8 h-8 rounded-full bg-[var(--accent-gold)]/10 text-[var(--accent-gold)] flex items-center justify-center flex-shrink-0">
                     <Mail size={14} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="opacity-60 text-[10px] uppercase block">ERSİN ASLAN</span>
-                    <span className="font-semibold group-hover:text-[var(--accent-gold)]">ersina@leoyapi.com</span>
+                    <ObfuscatedEmail
+                      user="ersina"
+                      domain="leoyapi.com"
+                      className="font-semibold group-hover:text-[var(--accent-gold)] transition-colors break-all"
+                    />
                   </div>
-                </a>
+                </div>
 
-                <a
-                  href="mailto:can@leoyapi.com"
-                  className="p-4 rounded-xl border border-[var(--border-color)] hover:border-[var(--accent-gold)] flex items-center gap-3 transition-colors bg-[var(--card-bg)]/30 group"
-                >
-                  <div className="w-8 h-8 rounded-full bg-[var(--accent-gold)]/10 text-[var(--accent-gold)] flex items-center justify-center">
+                <div className="p-4 rounded-xl border border-[var(--border-color)] hover:border-[var(--accent-gold)] flex items-center gap-3 transition-colors bg-[var(--card-bg)]/30 group">
+                  <div className="w-8 h-8 rounded-full bg-[var(--accent-gold)]/10 text-[var(--accent-gold)] flex items-center justify-center flex-shrink-0">
                     <Mail size={14} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="opacity-60 text-[10px] uppercase block">CAN ASLAN</span>
-                    <span className="font-semibold group-hover:text-[var(--accent-gold)]">can@leoyapi.com</span>
+                    <ObfuscatedEmail
+                      user="can"
+                      domain="leoyapi.com"
+                      className="font-semibold group-hover:text-[var(--accent-gold)] transition-colors break-all"
+                    />
                   </div>
-                </a>
+                </div>
               </div>
             </div>
 
@@ -214,8 +215,8 @@ export default function Contact() {
               </h3>
               <p className="text-xs text-[var(--text-muted)] mb-8">
                 {t(
-                  'Formu ilettikten sonra bilgileriniz doğrudan baş mimarımız Ersin Aslan\'a (ersina@leoyapi.com) ulaşacak ve en geç 24 saat içinde dönüş sağlanacaktır.',
-                  'Your inquiry will be routed directly to our principal architect Ersin Aslan (ersina@leoyapi.com).'
+                  'Formu ilettikten sonra bilgileriniz doğrudan baş mimarımız Ersin Aslan\'a ulaşacak ve en geç 24 saat içinde dönüş sağlanacaktır.',
+                  'Your inquiry will be routed directly to our principal architect Ersin Aslan.'
                 )}
               </p>
 
@@ -229,19 +230,19 @@ export default function Contact() {
                   </h4>
                   <p className="text-sm text-[var(--text-muted)] max-w-md leading-relaxed">
                     {t(
-                      'Detaylı proje dosyanız mimari ekibimize ve ersina@leoyapi.com adresine başarıyla iletilmiştir. En kısa sürede sizinle iletişime geçeceğiz.',
-                      'Your project specifications have been dispatched to our architectural team and ersina@leoyapi.com.'
+                      'Detaylı proje dosyanız mimari ekibimize ve baş mimarımıza başarıyla iletilmiştir. En kısa sürede sizinle iletişime geçeceğiz.',
+                      'Your project specifications have been dispatched to our architectural team and principal architect.'
                     )}
                   </p>
 
                   <div className="flex flex-col sm:flex-row items-center gap-3 mt-4 w-full max-w-md">
-                    <a
-                      href={getMailtoUrl()}
+                    <ObfuscatedEmail
+                      user="ersina"
+                      domain="leoyapi.com"
+                      {...getMailtoParams()}
+                      label={t('E-Posta İstemcisiyle de Gönder', 'Open in Email Client')}
                       className="w-full py-3 px-5 rounded-xl border border-[var(--accent-gold)] bg-[var(--accent-gold)]/10 text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2"
-                    >
-                      <Mail size={14} />
-                      <span>{t('E-Posta İstemcisiyle de Gönder', 'Open in Email Client')}</span>
-                    </a>
+                    />
 
                     <button
                       onClick={resetForm}
@@ -379,9 +380,13 @@ export default function Contact() {
                         'Talebiniz şu anda gönderilemedi. Bilgilerinizi e-posta uygulamanızda açıp doğrudan iletebilirsiniz.',
                         'Your inquiry could not be sent. Open it in your email app to send it directly.'
                       )}{' '}
-                      <a href={getMailtoUrl()} className="underline underline-offset-4 text-[var(--accent-gold)]">
-                        {t('E-posta ile gönder', 'Send by email')}
-                      </a>
+                      <ObfuscatedEmail
+                        user="ersina"
+                        domain="leoyapi.com"
+                        {...getMailtoParams()}
+                        label={t('E-posta ile gönder', 'Send by email')}
+                        className="underline underline-offset-4 text-[var(--accent-gold)]"
+                      />
                     </div>
                   )}
                 </form>

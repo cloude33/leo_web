@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
+import ObfuscatedEmail from './ObfuscatedEmail';
 import { ArrowUp, Phone, Mail } from 'lucide-react';
 
 const InstagramIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
@@ -96,9 +97,9 @@ export default function Footer() {
               </div>
               <div>
                 <strong className="text-[var(--text-primary)]">E-Posta:</strong>{' '}
-                <a href="mailto:ersina@leoyapi.com" className="hover:text-[var(--accent-gold)] transition-colors">ersina@leoyapi.com</a>
+                <ObfuscatedEmail user="ersina" domain="leoyapi.com" className="hover:text-[var(--accent-gold)] transition-colors" />
                 {', '}
-                <a href="mailto:can@leoyapi.com" className="hover:text-[var(--accent-gold)] transition-colors">can@leoyapi.com</a>
+                <ObfuscatedEmail user="can" domain="leoyapi.com" className="hover:text-[var(--accent-gold)] transition-colors" />
               </div>
             </div>
           </div>
